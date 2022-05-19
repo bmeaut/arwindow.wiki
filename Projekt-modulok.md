@@ -23,6 +23,7 @@ A fejpozíciók alapján történő kameramozgatás a `Core` szkriptben találha
 A fejlesztés segítéséhez tartalmaz vizuális debug elemeket, de egyéb, felhasználói felülettel kapcsolatos viselkedés is kerülhet ide.
 A `FaceDetectionDebugImage` megjeleníti az aktuális kameraképet, valamint bekeretezi a rajta felismert arcot. Itt külön meg kell adni a scene-ben a capture, illetve face detection szkriptet, amit aktuálisan használunk, de ehelyett jó megoldás lehet DI használata is.
 
+
 # Dependency Injection
 A komponensek egységes és egyszerű eléréséhez a projekt dependency injectiont használ, az [Injecter](https://github.com/KuraiAndras/Injecter) könyvtár felhasználásával.
 
@@ -39,6 +40,11 @@ MonoBehaviour osztályba függőséget injektálni az `[Inject]` attribútum seg
 [Inject] private readonly WindowConfiguration _windowConfiguration;
 ```
 Egyéb osztályok esetén elég konstruktor paraméterként megadni az injektálni kívánt komponenseket.
+
+
+# NuGet
+A [UnityCsprojNuget](https://github.com/KuraiAndras/UnityCsprojNuget) package lehetővé teszi [NuGet csomagok hozzáadását a projekthez](https://github.com/bmeaut/arwindow/pull/1#issue-657203464) egy erre a célra létrehozott projektfájl felhasználásával. Új package-eket ehhez az ArWindow.Nuget projekthez adhatunk hozzá, ami után újra kell generáltatni a projekt fájlokat (lásd [Beüzemelés](https://github.com/bmeaut/arwindow#be%C3%BCzemel%C3%A9s)). Ez a szükséges dll-eket bemásolja a NugetDlls mappába, ahol a Unity is eléri őket.
+
 
 # Unity Interface Support
 A Unity Inspector hátránya, hogy egy MonoBehaviour szkriptre csak másik MonoBehaviour referenciát tudunk behúzni, interfészeket nem támogat; tehát ha Inspectorból szeretnénk referenciákat hozzárendelni egy komponenshez, akkor vagy konkrét implementációt kell megadnunk, vagy interfész helyett egy MonoBehaviourből leszármazó absztrakt osztályt kell használnunk, aminek megvannak a maga hátrányai. Ezt megkerülendő használhatjuk az `[InterfaceType]` attribútumot, amelyet egy MonoBehaviour típusú változóra tehetünk, így specifikálva a Unity Editornak, hogy csak az adott interfészt megvalósító osztályokat fogadjon el. A szkripten belül ezután használhatunk egy belső változót, ami a MonoBehaviourt az interfész típusára castolja.
